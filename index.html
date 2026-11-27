@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صدقة جارية عن مجدي عطية</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<div id="ph"></div>
+<p class="bism">بسم الله الرحمن الرحيم</p>
+<h1>صدقة جارية عن<br><span>مجدي عطية</span></h1>
+<p class="sub">المصحف المرتل بصوت الشيخ أحمد نعينع (رواية حفص عن عاصم)</p>
+</header>
+<main>
+<div class="dua"><h2>دعاء</h2>
+<p>اللهم اغفر لمجدي عطية وارحمه، وعافه واعف عنه، وأكرم نزله ووسّع مدخله، واغسله بالماء والثلج والبرد، ونقّه من الذنوب والخطايا كما ينقّى الثوب الأبيض من الدنس.</p>
+<p>اللهم أبدله دارًا خيرًا من داره، وأهلًا خيرًا من أهله، وأدخله الجنة، وأعذه من عذاب القبر ومن عذاب النار، واجعل قبره روضة من رياض الجنة.</p>
+<p>اللهم تقبّل هذا العمل صدقة جارية عنه، واجعل كل آية تُتلى وتُسمع في ميزان حسناته.</p></div>
+<section class="player"><div id="now">اختر سورة للاستماع</div>
+<audio id="a" controls preload="none"></audio>
+<div class="nav"><button id="prev">السابقة</button><button id="next">التالية</button></div></section>
+<ul id="list">
+<li><button data-n="001"><span class="num">1</span><span>سورة الفاتحة</span></button></li>
+<li><button data-n="002"><span class="num">2</span><span>سورة البقرة</span></button></li>
+<li><button data-n="018"><span class="num">18</span><span>سورة الكهف</span></button></li>
+<li><button data-n="036"><span class="num">36</span><span>سورة يس</span></button></li>
+<li><button data-n="055"><span class="num">55</span><span>سورة الرحمن</span></button></li>
+<li><button data-n="056"><span class="num">56</span><span>سورة الواقعة</span></button></li>
+<li><button data-n="067"><span class="num">67</span><span>سورة الملك</span></button></li>
+<li><button data-n="112"><span class="num">112</span><span>سورة الإخلاص</span></button></li>
+<li><button data-n="113"><span class="num">113</span><span>سورة الفلق</span></button></li>
+<li><button data-n="114"><span class="num">114</span><span>سورة الناس</span></button></li>
+</ul>
+<p class="note">من فضلك ادعُ له بالرحمة والمغفرة. جزاك الله خيرًا.</p>
+</main>
+<script>
+var names=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
+var base="https://archive.org/download/ahmed-naeena-hafs/";
+var ks=[1, 2, 18, 36, 55, 56, 67, 112, 113, 114];
+var a=document.getElementById("a"),now=document.getElementById("now"),cur=0;
+function play(i){cur=i;a.src=base+String(i).padStart(3,"0")+".mp3";a.play();
+now.textContent="سورة "+names[i-1]+" - الشيخ أحمد نعينع";
+document.querySelectorAll("#list button").forEach(function(b){b.classList.toggle("on",+b.dataset.n===i)});}
+document.querySelectorAll("#list button").forEach(function(b){b.onclick=function(){play(+b.dataset.n)}});
+function go(d){var k=ks.indexOf(cur)+d;if(k>=0&&k<ks.length)play(ks[k])}
+document.getElementById("next").onclick=function(){if(cur==0)play(ks[0]);else go(1)};
+document.getElementById("prev").onclick=function(){go(-1)};
+a.onended=function(){go(1)};
+(function(){var ex=["jpg","png","jpeg"],box=document.getElementById("ph");
+function t(i){if(i>=ex.length)return;var im=new Image();
+im.onload=function(){im.alt="مجدي عطية";box.appendChild(im)};
+im.onerror=function(){t(i+1)};im.src="photo."+ex[i]}t(0)})();
+</script></body></html>
